@@ -43,8 +43,7 @@ h1,h2,h3,p,figure{margin:0}
 .card-edge{right:calc(-1 * var(--depth));transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#eeebdf 0 2px,#c7b8a6 2px 3px)}
 .media-copy nav button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 13px;border-radius:100px;min-height:40px}
 
-.workshop,.gallery,.booking-area{padding:clamp(54px,9vw,120px) max(6vw,22px)}
-.workshop,.booking-area{background:var(--paper);border-top:1px solid var(--line)}
+.workshop,.gallery,.booking-area{padding:clamp(30px,5vw,68px) max(6vw,22px)}
 .section-heading{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(22px,7vw,110px);align-items:end;margin-bottom:40px}
 .section-heading h2,.booking-panel h3{font-size:clamp(2.55rem,5.9vw,6.4rem);line-height:.93;letter-spacing:-.075em;font-weight:700}
 .section-heading p{max-width:44ch;color:var(--mute)}

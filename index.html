@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Russo+One&amp;display=swap">
-<link rel="stylesheet" href="./folio.css?v=12">
+<link rel="stylesheet" href="./folio.css?v=13">
 <style>
 :root{--heading-glow:0 0 4px #e6c08d66}
 .studio-lettering svg,.section-lettering svg{filter:drop-shadow(var(--heading-glow))}
@@ -21,7 +21,7 @@ h2:not(.section-lettering),h3:not(.section-lettering){text-shadow:var(--heading-
 .visit-grid p,.visit-card p{color:var(--mute);margin:12px 0 16px;max-width:48ch}
 .visit-widget{display:block;width:100%;height:clamp(330px,42vw,480px);border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .visit-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
-.site-footer{border-top:1px solid var(--line);background:var(--media);padding:clamp(30px,5vw,60px) max(6vw,22px)}
+.site-footer{padding:clamp(30px,5vw,60px) max(6vw,22px)}
 .footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(22px,5vw,66px)}
 .footer-grid nav{display:grid;justify-items:start;align-content:start;gap:8px}
 .footer-grid p,.footer-grid a{color:var(--mute)}
@@ -44,12 +44,6 @@ h2:not(.section-lettering),h3:not(.section-lettering){text-shadow:var(--heading-
 @media(max-width:660px){
  .lamp-showcase{grid-template-columns:1fr;gap:18px}
 }
-.about-section{position:relative;isolation:isolate}
-.about-section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:repeating-radial-gradient(ellipse at 102% 86%,transparent 0 14px,#edc39412 15px 16px,transparent 17px 27px);
-  mask-image:radial-gradient(ellipse at 100% 76%,#000 5%,transparent 67%)}
-.about-section::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 92% 60%,#cc875722,transparent 57%)}
 .about-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,46px);align-items:start;max-width:1280px;margin-inline:auto}
 .about-photo{overflow:hidden;border-radius:3px}
 .about-photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
@@ -70,6 +64,34 @@ h2:not(.section-lettering),h3:not(.section-lettering){text-shadow:var(--heading-
  .about-photo{max-width:360px}
  .about-media .album-covers{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+:root{--ui-rail:#2b0a0c;--ui-card:#421316;--ui-rule:#f5dfba33;--ui-radius:8px}
+.about-layout > *{min-width:0}
+.about-media .album-covers{width:100%}
+.about-media .album-cover{width:100%}
+@media(min-width:1000px){
+  html{--header-height:0px}
+  body{display:grid;grid-template-columns:clamp(184px,17vw,224px) minmax(0,1fr)}
+  main,.site-footer{grid-column:2;min-width:0}
+  .topbar{grid-area:1/1/3/2;align-self:start;display:flex;flex-direction:column;align-items:stretch;gap:26px;
+    height:100svh;padding:24px 14px 18px;overflow:auto;background:var(--ui-rail);border:0;border-right:1px solid var(--ui-rule)}
+  .topbar .wordmark{width:82px;margin-inline:10px}
+  .topbar nav{display:grid;gap:4px;white-space:normal}
+  .topbar nav a{padding:9px 10px;color:var(--mute);border:1px solid transparent;border-radius:var(--ui-radius)}
+  .topbar nav a:hover,.topbar nav a:focus-visible,body:has(#about:target) .topbar a[href='#about'],
+  body:has(#workshop:target) .topbar a[href='#workshop'],body:has(#gallery:target) .topbar a[href='#gallery'],
+  body:has(#visit-address:target) .topbar a[href='#visit-address']{background:var(--ui-card);border-color:var(--ui-rule);color:var(--ink);text-decoration:none}
+  .top-actions{margin-top:auto;display:grid;gap:12px;padding:13px 8px 0;border-top:1px solid var(--ui-rule)}
+  .top-phone{min-height:36px;display:grid;align-items:center;text-align:center}
+}
+@media(min-width:1100px){
+  .about-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.12fr)}
+}
+@media(min-width:761px) and (max-width:999px){.topbar nav a[href='#top'],.topbar nav a[href='#about']{display:none}}
+.topbar .rail-lettering{display:none}
+@media(min-width:1000px){
+  .topbar .rail-lettering{display:block;width:auto;height:12px;max-width:100%;fill:currentColor;fill-rule:evenodd}
+  .topbar .rail-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -88,7 +110,11 @@ h2:not(.section-lettering),h3:not(.section-lettering){text-shadow:var(--heading-
     </svg>
   </a>
   <nav aria-label="Разделы сайта">
-    <a href="#workshop">Мастер-класс</a><a href="#gallery">Медиатека</a><a href="#visit-address">Как добраться</a>
+    <a href="#top"><span class="rail-label">Главная</span><svg class="rail-lettering" viewBox="0 0 391 60" width="78.2" height="12" aria-hidden="true" focusable="false"><path transform="translate(0)" d="M0 0H43L38 12H13V60H0Z"/><path transform="translate(48)" d="M18 0H56V60H43V12H29L23 42Q19 60 0 60V48Q8 48 11 37Z"/><path transform="translate(109)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(169)" d="M0 0H27Q48 0 48 16Q48 25 41 29Q50 33 50 43Q50 60 29 60H0ZM13 12V24H26Q35 24 35 18Q35 12 26 12ZM13 36V48H28Q37 48 37 42Q37 36 28 36Z"/><path transform="translate(224)" d="M0 0H13V23H38V0H51V60H38V36H13V60H0Z"/><path transform="translate(280)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(340)" d="M51 0H25Q1 0 1 20Q1 34 16 39L0 60H16L30 41H38V60H51ZM38 12V29H26Q14 29 14 20Q14 12 26 12Z"/></svg></a>
+    <a href="#about"><span class="rail-label">О мастерской</span><svg class="rail-lettering" viewBox="0 0 651 60" width="130.2" height="12" aria-hidden="true" focusable="false"><path transform="translate(0)" d="M29 0Q58 0 58 30Q58 60 29 60Q0 60 0 30Q0 0 29 0ZM29 13Q13 13 13 30Q13 47 29 47Q45 47 45 30Q45 13 29 13Z"/><path transform="translate(83)" d="M0 0H13L31 27L49 0H62V60H49V22L31 47L13 22V60H0Z"/><path transform="translate(150)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(210)" d="M50 8 42 19Q36 13 27 13Q13 13 13 30Q13 47 27 47Q36 47 43 40L51 49Q41 60 27 60Q0 60 0 30Q0 0 27 0Q40 0 50 8Z"/><path transform="translate(267)" d="M0 0H48L43 12H30V60H17V12H0Z"/><path transform="translate(320)" d="M0 0H44L39 12H13V24H37V36H13V48H44V60H0Z"/><path transform="translate(369)" d="M0 0H27Q49 0 49 20Q49 40 27 40H13V60H0ZM13 12V28H26Q36 28 36 20Q36 12 26 12Z"/><path transform="translate(423)" d="M50 8 42 19Q36 13 27 13Q13 13 13 30Q13 47 27 47Q36 47 43 40L51 49Q41 60 27 60Q0 60 0 30Q0 0 27 0Q40 0 50 8Z"/><path transform="translate(480)" d="M0 0H13V24H17L35 0H51L29 29L51 60H35L17 36H13V60H0Z"/><path transform="translate(536)" d="M29 0Q58 0 58 30Q58 60 29 60Q0 60 0 30Q0 0 29 0ZM29 13Q13 13 13 30Q13 47 29 47Q45 47 45 30Q45 13 29 13Z"/><path transform="translate(599)" d="M0 8H13V37L39 8H52V60H39V29L13 60H0ZM16 0H36L32 5H20Z"/></svg></a>
+    <a href="#workshop"><span class="rail-label">Мастер-класс</span><svg class="rail-lettering" viewBox="0 0 656 60" width="131.2" height="12" aria-hidden="true" focusable="false"><path transform="translate(0)" d="M0 0H13L31 27L49 0H62V60H49V22L31 47L13 22V60H0Z"/><path transform="translate(67)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(127)" d="M50 8 42 19Q36 13 27 13Q13 13 13 30Q13 47 27 47Q36 47 43 40L51 49Q41 60 27 60Q0 60 0 30Q0 0 27 0Q40 0 50 8Z"/><path transform="translate(184)" d="M0 0H48L43 12H30V60H17V12H0Z"/><path transform="translate(237)" d="M0 0H44L39 12H13V24H37V36H13V48H44V60H0Z"/><path transform="translate(286)" d="M0 0H27Q49 0 49 20Q49 40 27 40H13V60H0ZM13 12V28H26Q36 28 36 20Q36 12 26 12Z"/><path transform="translate(340)" d="M0 25H25V36H0Z"/><path transform="translate(370)" d="M0 0H13V24H17L35 0H51L29 29L51 60H35L17 36H13V60H0Z"/><path transform="translate(426)" d="M18 0H56V60H43V12H29L23 42Q19 60 0 60V48Q8 48 11 37Z"/><path transform="translate(487)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(547)" d="M50 8 42 19Q36 13 27 13Q13 13 13 30Q13 47 27 47Q36 47 43 40L51 49Q41 60 27 60Q0 60 0 30Q0 0 27 0Q40 0 50 8Z"/><path transform="translate(604)" d="M50 8 42 19Q36 13 27 13Q13 13 13 30Q13 47 27 47Q36 47 43 40L51 49Q41 60 27 60Q0 60 0 30Q0 0 27 0Q40 0 50 8Z"/></svg></a>
+    <a href="#gallery"><span class="rail-label">Медиатека</span><svg class="rail-lettering" viewBox="0 0 514 60" width="102.8" height="12" aria-hidden="true" focusable="false"><path transform="translate(0)" d="M0 0H13L31 27L49 0H62V60H49V22L31 47L13 22V60H0Z"/><path transform="translate(67)" d="M0 0H44L39 12H13V24H37V36H13V48H44V60H0Z"/><path transform="translate(116)" d="M7 43H12L20 0H53V43H63V60H51V55H12V60H0V43ZM25 43H40V12H30Z"/><path transform="translate(184)" d="M0 0H13V34L39 0H52V60H39V25L13 60H0Z"/><path transform="translate(241)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(301)" d="M0 0H48L43 12H30V60H17V12H0Z"/><path transform="translate(354)" d="M0 0H44L39 12H13V24H37V36H13V48H44V60H0Z"/><path transform="translate(403)" d="M0 0H13V24H17L35 0H51L29 29L51 60H35L17 36H13V60H0Z"/><path transform="translate(459)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/></svg></a>
+    <a href="#visit-address"><span class="rail-label">Как добраться</span><svg class="rail-lettering" viewBox="0 0 701 60" width="140.2" height="12" aria-hidden="true" focusable="false"><path transform="translate(0)" d="M0 0H13V24H17L35 0H51L29 29L51 60H35L17 36H13V60H0Z"/><path transform="translate(56)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(116)" d="M0 0H13V24H17L35 0H51L29 29L51 60H35L17 36H13V60H0Z"/><path transform="translate(192)" d="M7 43H12L20 0H53V43H63V60H51V55H12V60H0V43ZM25 43H40V12H30Z"/><path transform="translate(260)" d="M29 0Q58 0 58 30Q58 60 29 60Q0 60 0 30Q0 0 29 0ZM29 13Q13 13 13 30Q13 47 29 47Q45 47 45 30Q45 13 29 13Z"/><path transform="translate(323)" d="M0 0H44L39 12H13V22H27Q48 22 48 41Q48 60 27 60H0ZM13 34V48H26Q35 48 35 41Q35 34 26 34Z"/><path transform="translate(376)" d="M0 0H27Q49 0 49 20Q49 40 27 40H13V60H0ZM13 12V28H26Q36 28 36 20Q36 12 26 12Z"/><path transform="translate(430)" d="M24 0H31L55 60H41L37 49H18L14 60H0ZM22 38H33L27.5 23Z"/><path transform="translate(490)" d="M0 0H48L43 12H30V60H17V12H0Z"/><path transform="translate(543)" d="M0 0H13V22H24Q45 22 45 41Q45 60 24 60H0ZM13 34V48H24Q32 48 32 41Q32 34 24 34Z"/><path transform="translate(593)" d="M50 8 42 19Q36 13 27 13Q13 13 13 30Q13 47 27 47Q36 47 43 40L51 49Q41 60 27 60Q0 60 0 30Q0 0 27 0Q40 0 50 8Z"/><path transform="translate(650)" d="M51 0H25Q1 0 1 20Q1 34 16 39L0 60H16L30 41H38V60H51ZM38 12V29H26Q14 29 14 20Q14 12 26 12Z"/></svg></a>
   </nav>
   <div class="top-actions">
     <a class="top-phone" href="tel:+79996607737">+7 999 660 77 37</a>

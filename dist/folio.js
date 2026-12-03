@@ -6,9 +6,10 @@ const dialog = document.getElementById('media-dialog');
 const preview = document.getElementById('media-preview');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 760px)');
-const topics = ['Атмосфера мастерской', 'Светильники', 'Процесс', 'Мастерская'];
+const updatedGallery = items.some(item => item.hero);
+const topics = updatedGallery ? ['В мастерской', 'Как создаём', 'Готовые работы'] : ['Атмосфера мастерской', 'Светильники', 'Процесс', 'Мастерская'];
 const sorted = topics.flatMap(topic => items.filter(item => item.group === topic));
-const orbitItems = items.filter(item => item.group === 'Атмосфера мастерской');
+const orbitItems = items.filter(item => updatedGallery ? item.hero : item.group === 'Атмосфера мастерской');
 const element = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -34,7 +35,7 @@ function mediaImage(item,{lazy=false,label='',draggable=false}={}) {
   return picture;
 }
 
-const coverImages = ['./media/opening-03.jpg', './media/photo-0.jpg', './media/opening-09.jpg', './media/about-team.jpg'];
+const coverImages = updatedGallery ? ['./media/opening-03.jpg', './media/opening-09.jpg', './media/photo-0.jpg'] : ['./media/opening-03.jpg', './media/photo-0.jpg', './media/opening-09.jpg', './media/about-team.jpg'];
 const albums = new Map(topics.map((topic, index) => {
   const cover = element('button', 'album-cover');
   const photo = element('img', 'album-front');
